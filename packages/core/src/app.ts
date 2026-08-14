@@ -1,7 +1,7 @@
-import type { AdvanceRequestData, App } from "@deroll/core";
-import { isERC20Deposit, parseERC20Deposit } from "@deroll/wallet";
+import { decodeDeposit } from "@cartesi/codec";
+import type { AdvanceRequest, AdvanceRequestHandler } from "@cartesi/rollup";
 import { type Action, combineSlices, configureStore } from "@reduxjs/toolkit";
-import { bytesToHex, decodeFunctionData, stringToHex } from "viem";
+import { bytesToHex, decodeFunctionData, getAddress, stringToHex } from "viem";
 import { ABI } from "./abi.js";
 import type { ChessSlice, Config, State } from "./index.js";
 import chessSlice from "./index.js";
@@ -29,25 +29,32 @@ const makeActionCreator = (config: Config, chess: ChessSlice) => {
         withdrawRake,
     } = chess.actions;
 
-    return (data: AdvanceRequestData): Action | undefined => {
-        const { metadata, payload } = data;
+    return (request: AdvanceRequest): Action | undefined => {
+        // the request carries the input plus its metadata, side by side
+        const { payload, type: _type, ...metadata } = request;
 
-        // handle ERC-20 deposit
-        if (isERC20Deposit(data)) {
-            const parsed = parseERC20Deposit(data.payload);
-            if (parsed.token === config.token.address) {
+        // handle deposits made through any of the rollups portals
+        const parsed = decodeDeposit(request);
+        if (parsed) {
+            if (
+                parsed.type === "Erc20Deposit" &&
+                getAddress(parsed.token) === getAddress(config.token.address)
+            ) {
                 return deposit({
                     metadata,
-                    amount: parsed.amount.toString(),
+                    amount: parsed.value.toString(),
                     sender: parsed.sender,
                 });
             }
+
+            // deposit of an asset the application does not accept
+            return;
         }
 
-        // handle other inputs. deroll v2 delivers the input as a Buffer, but
-        // viem's decodeFunctionData expects a hex string — passing the Buffer
-        // directly makes viem read a byte-array selector that never matches the
-        // ABI ("Encoded function signature ... not found on ABI").
+        // handle other inputs. The rollup device delivers the input as a
+        // Buffer, but viem's decodeFunctionData expects a hex string — passing
+        // the Buffer directly makes viem read a byte-array selector that never
+        // matches the ABI ("Encoded function signature ... not found on ABI").
         const { args, functionName } = decodeFunctionData({
             abi: ABI,
             data: bytesToHex(payload),
@@ -121,7 +128,13 @@ const makeActionCreator = (config: Config, chess: ChessSlice) => {
     };
 };
 
-export const createChess = (app: App, initialState: State) => {
+/**
+ * Create the advance request handler of the chess application.
+ * @param initialState state the application starts from
+ * @returns handler to be given to `Rollup.run` (directly, or composed with
+ * others through `chain`/`broadcast`)
+ */
+export const createChess = (initialState: State): AdvanceRequestHandler => {
     // create chess slice
     const slice = chessSlice(initialState);
 
@@ -129,7 +142,7 @@ export const createChess = (app: App, initialState: State) => {
     const reducer = combineSlices(slice);
     const store = configureStore({
         reducer,
-        // Actions carry deroll's request metadata, whose fields (chainId,
+        // Actions carry the advance request metadata, whose fields (chainId,
         // blockTimestamp, index, ...) are bigints — intentionally non-plain, and
         // serialized for notices via bigIntReplacer. Disable RTK's dev-only
         // checks: they would flag those bigints and, more importantly, re-traverse
@@ -142,10 +155,10 @@ export const createChess = (app: App, initialState: State) => {
     });
     const actionCreator = makeActionCreator(initialState.config, slice);
 
-    // add handler for game actions
-    app.addAdvanceHandler(async (data) => {
+    // handler for game actions
+    return (request, rollup) => {
         // create a redux action from the rollups advance request
-        const action = actionCreator(data);
+        const action = actionCreator(request);
 
         if (action) {
             console.log(`Processing action '${action.type}'`);
@@ -159,28 +172,26 @@ export const createChess = (app: App, initialState: State) => {
             // get updated state
             const state = store.getState();
 
-            // always create a notice with current state as a json string
-            await app.createNotice({
-                payload: stringToHex(JSON.stringify(state, bigIntReplacer)),
-            });
+            // always emit a notice with current state as a json string
+            rollup.emitNotice(
+                stringToHex(JSON.stringify(state, bigIntReplacer)),
+            );
 
-            // create second notice with processed action
-            await app.createNotice({
-                payload: stringToHex(
-                    JSON.stringify(processedAction, bigIntReplacer),
-                ),
-            });
+            // emit second notice with processed action
+            rollup.emitNotice(
+                stringToHex(JSON.stringify(processedAction, bigIntReplacer)),
+            );
 
             // submit vouchers created during action processing
             for (let i = voucherCount; i < state.chess.vouchers.length; i++) {
-                await app.createVoucher(state.chess.vouchers[i]);
+                rollup.emitVoucher(state.chess.vouchers[i]);
             }
 
-            return "accept";
+            return true;
         }
 
         // if no action was created, reject the request
-        console.error("Rejecting unknown action", data.payload);
-        return "reject";
-    });
+        console.error("Rejecting unknown action", request.payload);
+        return false;
+    };
 };

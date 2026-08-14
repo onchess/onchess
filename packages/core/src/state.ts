@@ -1,4 +1,4 @@
-import type { Voucher } from "@deroll/core";
+import type { Voucher } from "@cartesi/rollup";
 import type { Address } from "viem";
 
 /**

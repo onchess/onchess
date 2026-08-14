@@ -1,5 +1,13 @@
-import type { RequestMetadata } from "@deroll/core";
+import type { AdvanceRequest } from "@cartesi/rollup";
 import type { Address } from "viem";
+
+/**
+ * Metadata of a Cartesi rollups advance request: everything the rollup device
+ * reports about an input except the input itself (`chainId`, `appContract`,
+ * `msgSender`, `blockNumber`, `blockTimestamp`, `prevRandao` and `index`, all
+ * of them `bigint`s but for the two addresses).
+ */
+export type RequestMetadata = Omit<AdvanceRequest, "type" | "payload">;
 
 /**
  * Base payload contains metadata of a Cartesi rollups request

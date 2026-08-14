@@ -2,9 +2,10 @@
     "name": "@onchess/core",
     "version": "0.0.0",
     "dependencies": {
+        "@cartesi/codec": "^1.0.0-alpha.1",
+        "@cartesi/rollup": "^1.0.0-alpha.1",
         "@cartesi/viem": "2.0.0-alpha.31",
-        "@deroll/core": "^2.0.0-alpha.4",
-        "@deroll/wallet": "^2.0.0-alpha.6",
+        "@deroll/wallet": "^2.0.0-alpha.9",
         "@reduxjs/toolkit": "^2.8.2",
         "abitype": "^1.0.8",
         "chess.js": "1.4.0",

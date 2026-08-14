@@ -2,14 +2,15 @@
     "name": "@onchess/backend",
     "version": "0.0.0",
     "description": "OnChess backend",
+    "type": "module",
     "dependencies": {
+        "@cartesi/rollup": "^1.0.0-alpha.1",
         "@cartesi/viem": "^2.0.0-alpha.31",
-        "@deroll/app": "2.0.0-alpha.5",
         "@onchess/core": "workspace:*",
         "viem": "^2.53.1"
     },
     "scripts": {
-        "build": "tsc && esbuild ./src/index.ts --bundle --outfile=dist/index.js --platform=node --target=node20 --external:@tuler/node-libcmt",
+        "build": "tsc --noEmit && esbuild ./src/index.ts --bundle --format=esm --outfile=dist/index.js --platform=node --target=node20 --external:@cartesi/rollup",
         "lint": "biome check",
         "start": "tsx src/index.ts"
     },
