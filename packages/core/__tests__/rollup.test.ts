@@ -9,13 +9,8 @@ import {
     toBytes,
 } from "viem";
 import { describe, expect, it } from "vitest";
-import {
-    ABI,
-    type Config,
-    type State,
-    createChess,
-    createPlayer,
-} from "../src/index.js";
+import { ABI, type Config, type State, createPlayer } from "../src/index.js";
+import { createChess } from "../src/rollup.js";
 
 const token = "0xFBdB734EF6a23aD76863CbA6f10d0C5CBBD8342C";
 

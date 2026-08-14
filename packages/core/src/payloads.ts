@@ -1,4 +1,4 @@
-import type { AdvanceRequest } from "@cartesi/rollup";
+import type { Input } from "@cartesi/codec";
 import type { Address } from "viem";
 
 /**
@@ -6,8 +6,13 @@ import type { Address } from "viem";
  * reports about an input except the input itself (`chainId`, `appContract`,
  * `msgSender`, `blockNumber`, `blockTimestamp`, `prevRandao` and `index`, all
  * of them `bigint`s but for the two addresses).
+ *
+ * Taken from the `EvmAdvance` encoding in `@cartesi/codec` rather than from
+ * `@cartesi/rollup`'s `AdvanceRequest`: both describe the same input, but the
+ * codec is pure and isomorphic, and these types are part of the state machine
+ * the browser also runs. `rollup.ts` checks the two still agree.
  */
-export type RequestMetadata = Omit<AdvanceRequest, "type" | "payload">;
+export type RequestMetadata = Omit<Input, "payload">;
 
 /**
  * Base payload contains metadata of a Cartesi rollups request

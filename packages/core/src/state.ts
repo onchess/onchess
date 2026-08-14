@@ -1,5 +1,22 @@
-import type { Voucher } from "@cartesi/rollup";
-import type { Address } from "viem";
+import type { Address, Hex } from "viem";
+
+/**
+ * Output asking the rollups contract to execute a call on the application's
+ * behalf. This is the subset of `@cartesi/rollup`'s `Voucher` that the game
+ * produces, declared here so the state machine stays isomorphic — that package
+ * is a Node-only native addon, and nothing but the machine handler
+ * (`@onchess/core/rollup`) may depend on it.
+ */
+export interface Voucher {
+    // contract the voucher calls
+    destination: Address;
+
+    // wei sent along with the call, if any
+    value?: bigint;
+
+    // calldata to execute at destination
+    payload?: Hex;
+}
 
 /**
  * Configuration of a ERC-20 token used by the game

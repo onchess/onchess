@@ -1,5 +1,6 @@
 import { Rollup } from "@cartesi/rollup";
-import { type State, createChess } from "@onchess/core";
+import type { State } from "@onchess/core";
+import { createChess } from "@onchess/core/rollup";
 import { getConfig } from "./config.js";
 
 // load configuration for the chain

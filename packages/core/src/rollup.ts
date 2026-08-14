@@ -1,3 +1,8 @@
+// The machine half of the application: everything that talks to the Cartesi
+// rollup device. This is the only module of the package that may import
+// `@cartesi/rollup` — a Node-only native addon — which is why it is a separate
+// entry point (`@onchess/core/rollup`) instead of part of the isomorphic
+// `@onchess/core` the browser imports.
 import { decodeDeposit } from "@cartesi/codec";
 import type { AdvanceRequest, AdvanceRequestHandler } from "@cartesi/rollup";
 import { type Action, combineSlices, configureStore } from "@reduxjs/toolkit";
@@ -30,7 +35,11 @@ const makeActionCreator = (config: Config, chess: ChessSlice) => {
     } = chess.actions;
 
     return (request: AdvanceRequest): Action | undefined => {
-        // the request carries the input plus its metadata, side by side
+        // The request carries the input plus its metadata, side by side. The
+        // rest here is what every action gets as its `RequestMetadata`, so this
+        // is also where the isomorphic `RequestMetadata` (derived from
+        // `@cartesi/codec`'s `EvmAdvance`) is checked against the device's own
+        // `AdvanceRequest`: should the two ever drift, this stops compiling.
         const { payload, type: _type, ...metadata } = request;
 
         // handle deposits made through any of the rollups portals
