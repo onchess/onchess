@@ -1,4 +1,4 @@
-import type { Output } from "@cartesi/viem";
+import type { Output } from "@cartesi/client";
 import {
     erc20PortalAddress,
     useWriteErc20PortalDepositErc20Tokens,

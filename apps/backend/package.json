@@ -4,10 +4,10 @@
     "description": "OnChess backend",
     "type": "module",
     "dependencies": {
+        "@cartesi/client": "^2.0.0-alpha.34",
         "@cartesi/rollup": "^1.0.0-alpha.1",
-        "@cartesi/viem": "^2.0.0-alpha.31",
         "@onchess/core": "workspace:*",
-        "viem": "^2.53.1"
+        "viem": "2.53.1"
     },
     "scripts": {
         "build": "tsc --noEmit && esbuild ./src/index.ts --bundle --format=esm --outfile=dist/index.js --platform=node --target=node20 --external:@cartesi/rollup",

@@ -1,4 +1,4 @@
-import type { Output } from "@cartesi/viem";
+import type { Output } from "@cartesi/client";
 import { useOutputs } from "@cartesi/wagmi";
 import { useEffect, useState } from "react";
 import { useApplicationAddress } from "./config";

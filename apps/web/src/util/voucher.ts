@@ -1,4 +1,4 @@
-import type { Output } from "@cartesi/viem";
+import type { Output } from "@cartesi/client";
 import type { iApplicationAbi } from "@cartesi/wagmi";
 import type {
     AbiParametersToPrimitiveTypes,

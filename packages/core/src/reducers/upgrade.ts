@@ -1,5 +1,5 @@
+import { erc20PortalAbi, erc20PortalAddress } from "@cartesi/client/abi";
 import type { Voucher } from "@cartesi/rollup";
-import { erc20PortalAbi, erc20PortalAddress } from "@cartesi/viem/abi";
 import type { PayloadAction } from "@reduxjs/toolkit";
 import type {
     AbiParametersToPrimitiveTypes,

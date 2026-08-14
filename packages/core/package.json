@@ -2,14 +2,14 @@
     "name": "@onchess/core",
     "version": "0.0.0",
     "dependencies": {
+        "@cartesi/client": "2.0.0-alpha.34",
         "@cartesi/codec": "^1.0.0-alpha.1",
         "@cartesi/rollup": "^1.0.0-alpha.1",
-        "@cartesi/viem": "2.0.0-alpha.31",
         "@deroll/wallet": "^2.0.0-alpha.9",
         "@reduxjs/toolkit": "^2.8.2",
         "abitype": "^1.0.8",
         "chess.js": "1.4.0",
-        "viem": "^2.53.1"
+        "viem": "2.53.1"
     },
     "devDependencies": {
         "@tsconfig/node24": "^24",

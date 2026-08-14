@@ -1,5 +1,5 @@
 "use client";
-import { erc20PortalAddress } from "@cartesi/viem/abi";
+import { erc20PortalAddress } from "@cartesi/client/abi";
 import { Group } from "@mantine/core";
 import { createPlayer } from "@onchess/core";
 import { useSearchParams } from "next/navigation";

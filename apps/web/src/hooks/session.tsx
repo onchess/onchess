@@ -1,4 +1,4 @@
-import { inputBoxAbi, inputBoxAddress } from "@cartesi/viem/abi";
+import { inputBoxAbi, inputBoxAddress } from "@cartesi/client/abi";
 import { useEffect, useMemo, useState } from "react";
 import { erc7715Actions } from "viem/experimental";
 import { formatAbiItem, getAbiItem } from "viem/utils";

@@ -1,5 +1,5 @@
+import { erc20PortalAddress } from "@cartesi/client/abi";
 import type { AdvanceRequest, Rollup, Voucher } from "@cartesi/rollup";
-import { erc20PortalAddress } from "@cartesi/viem/abi";
 import {
     type Hex,
     encodeFunctionData,

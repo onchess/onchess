@@ -13,7 +13,7 @@
         "storybook": "storybook dev -p 6006"
     },
     "dependencies": {
-        "@cartesi/viem": "2.0.0-alpha.31",
+        "@cartesi/client": "2.0.0-alpha.34",
         "@cartesi/wagmi": "2.0.0-alpha.35",
         "@jaw.id/core": "^1.0.3",
         "@jaw.id/wagmi": "^1.0.3",
@@ -39,7 +39,7 @@
         "react-dom": "^19.1.1",
         "react-fen-chess-board": "^2.0.6",
         "react-redux": "^9.2.0",
-        "viem": "^2.53.1",
+        "viem": "2.53.1",
         "wagmi": "^3.0.0"
     },
     "devDependencies": {
