@@ -41,7 +41,7 @@ export const formatToPGNDate = (ms: number) =>
 
 /**
  * `JSON.stringify` replacer that serializes `bigint` values as decimal strings,
- * consistent with how money is stored in `State`. Both the deroll request
+ * consistent with how money is stored in `State`. Both the advance request
  * metadata (`chainId`, `blockNumber`, `blockTimestamp`, `prevRandao`, `index`)
  * carried by every action and the `value` of vouchers in state are `bigint`s,
  * which `JSON.stringify` throws on by default.

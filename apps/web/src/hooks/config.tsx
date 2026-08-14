@@ -1,4 +1,4 @@
-import { useApplication } from "@cartesi/wagmi";
+import { useApplication } from "@cartesi/react";
 import type { Address } from "viem";
 
 const applicationName = process.env.NEXT_PUBLIC_APPLICATION_NAME || "onchess";

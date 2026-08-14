@@ -1,5 +1,5 @@
-import type { InputAdded } from "@cartesi/viem";
-import { inputBoxAbi } from "@cartesi/viem/abi";
+import type { InputAdded } from "@cartesi/client";
+import { inputBoxAbi } from "@cartesi/client/abi";
 import { useEffect, useState } from "react";
 import { type GetCallsStatusReturnType, parseEventLogs } from "viem";
 import { useSendCalls, useWaitForCallsStatus } from "wagmi";

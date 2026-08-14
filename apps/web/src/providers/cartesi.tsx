@@ -1,6 +1,6 @@
 "use client";
 
-import { CartesiProvider as CP } from "@cartesi/wagmi";
+import { CartesiProvider as CP } from "@cartesi/react";
 import type { FC, PropsWithChildren } from "react";
 
 export const CartesiProvider: FC<PropsWithChildren> = ({ children }) => {

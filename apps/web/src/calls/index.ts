@@ -1,11 +1,11 @@
-import type { Output } from "@cartesi/viem";
+import type { Output } from "@cartesi/client";
 import {
     erc20PortalAbi,
     erc20PortalAddress,
     iApplicationAbi,
     inputBoxAbi,
     inputBoxAddress,
-} from "@cartesi/viem/abi";
+} from "@cartesi/client/abi";
 import {
     ABI,
     type CreateGamePayload,

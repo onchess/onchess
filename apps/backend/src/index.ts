@@ -1,9 +1,7 @@
-import { createApp } from "@deroll/app";
-import { type State, createChess } from "@onchess/core";
-import { getConfig } from "./config";
-
-// create deroll app
-const app = createApp();
+import { Rollup } from "@cartesi/rollup";
+import type { State } from "@onchess/core";
+import { createChess } from "@onchess/core/rollup";
+import { getConfig } from "./config.js";
 
 // load configuration for the chain
 const chainId = Number.parseInt(process.env.CHAIN_ID ?? "31337", 10);
@@ -24,9 +22,9 @@ const initialState: State = {
     vouchers: [],
     isShutdown: false,
 };
-createChess(app, initialState);
-
-app.start().catch((e) => {
+// open the rollup device and process requests until the machine is halted
+const rollup = new Rollup();
+rollup.run({ advance: createChess(initialState) }).catch((e) => {
     console.error(e);
     process.exit(1);
 });

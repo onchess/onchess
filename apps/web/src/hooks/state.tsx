@@ -1,4 +1,4 @@
-import { useOutputs, useProcessedInputCount } from "@cartesi/wagmi";
+import { useOutputs, useProcessedInputCount } from "@cartesi/react";
 import type { State } from "@onchess/core";
 import { useEffect, useState } from "react";
 import { hexToString } from "viem";

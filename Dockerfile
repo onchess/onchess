@@ -24,7 +24,7 @@ EOF
 ################################################################################
 # tooling base: bun + turbo, shared by the prune and build stages
 
-# The build does not need to run on riscv64: @tuler/node-libcmt ships a
+# The build does not need to run on riscv64: @cartesi/rollup ships a
 # linux-riscv64 prebuild that node-gyp-build selects at runtime, so the addon
 # installed here on $BUILDPLATFORM still loads inside the riscv64 machine.
 FROM --platform=$BUILDPLATFORM oven/bun:1 AS bun-turbo
@@ -44,23 +44,31 @@ RUN turbo prune @onchess/backend --docker
 FROM bun-turbo AS build-stage
 
 # Install dependencies first (they change less often than source). The hoisted
-# linker keeps the native addon (@tuler/node-libcmt) and its node-gyp-build
+# linker keeps the native addon (@cartesi/rollup) and its node-gyp-build
 # loader as real top-level dirs, which the rootfs step below copies verbatim.
 COPY --from=prune /app/out/json/ .
 RUN bun install --linker=hoisted
 
 # Build the backend (turbo builds @onchess/core first via ^build). esbuild
-# bundles src/index.ts into dist/index.js with @tuler/node-libcmt left external.
+# bundles src/index.ts into dist/index.js with @cartesi/rollup left external.
 COPY --from=prune /app/out/full/ .
 RUN turbo build --filter=@onchess/backend
 
-# Stage the runtime files: the JS bundle plus @tuler/node-libcmt's native addon,
-# which esbuild cannot inline (it is marked --external) and must be required at
-# runtime. Copy the addon and its node-gyp-build loader next to the bundle.
-RUN mkdir -p rootfs/node_modules/@tuler \
+# Stage the runtime files: the JS bundle plus @cartesi/rollup, whose native
+# addon esbuild cannot inline (it is marked --external) and must be loaded at
+# runtime. Copy the package and its node-gyp-build loader next to the bundle,
+# then drop what only matters when the addon is compiled: the libcmt sources
+# and the prebuilds for platforms other than the machine's own riscv64.
+# The package.json marks the bundle as ESM, which is the format esbuild emits.
+RUN mkdir -p rootfs/node_modules/@cartesi \
+ && echo '{"type":"module"}' > rootfs/package.json \
  && cp apps/backend/dist/index.js rootfs/index.js \
- && cp -R node_modules/@tuler/node-libcmt rootfs/node_modules/@tuler/ \
- && cp -R node_modules/node-gyp-build rootfs/node_modules/node-gyp-build
+ && cp -R node_modules/@cartesi/rollup rootfs/node_modules/@cartesi/ \
+ && cp -R node_modules/node-gyp-build rootfs/node_modules/node-gyp-build \
+ && rm -rf rootfs/node_modules/@cartesi/rollup/deps \
+           rootfs/node_modules/@cartesi/rollup/native \
+ && find rootfs/node_modules/@cartesi/rollup/prebuilds -mindepth 1 -maxdepth 1 \
+    ! -name linux-riscv64 -exec rm -rf {} +
 
 ################################################################################
 # runtime stage: produces final image that will be executed

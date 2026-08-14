@@ -19,7 +19,6 @@ import {
 import type { Challenge, Game, State } from "./state.js";
 
 export * from "./abi.js";
-export * from "./app.js";
 export * from "./payloads.js";
 export * from "./players.js";
 export * from "./state.js";

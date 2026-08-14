@@ -1,4 +1,4 @@
-import { cartesi } from "@cartesi/viem/chains";
+import { cartesi } from "@cartesi/client/chains";
 import type { Config } from "@onchess/core";
 import { base, baseSepolia } from "viem/chains";
 

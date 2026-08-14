@@ -1,5 +1,4 @@
-import { erc20PortalAbi, erc20PortalAddress } from "@cartesi/viem/abi";
-import type { Voucher } from "@deroll/core";
+import { erc20PortalAbi, erc20PortalAddress } from "@cartesi/client/abi";
 import type { PayloadAction } from "@reduxjs/toolkit";
 import type {
     AbiParametersToPrimitiveTypes,
@@ -13,7 +12,7 @@ import {
     stringToHex,
 } from "viem";
 import type { ExportPayload } from "../payloads.js";
-import type { State } from "../state.js";
+import type { State, Voucher } from "../state.js";
 import { bigIntReplacer } from "../util.js";
 
 type DepositERC20VoucherParameters = AbiParametersToPrimitiveTypes<

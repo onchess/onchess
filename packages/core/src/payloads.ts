@@ -1,5 +1,18 @@
-import type { RequestMetadata } from "@deroll/core";
+import type { Input } from "@cartesi/codec";
 import type { Address } from "viem";
+
+/**
+ * Metadata of a Cartesi rollups advance request: everything the rollup device
+ * reports about an input except the input itself (`chainId`, `appContract`,
+ * `msgSender`, `blockNumber`, `blockTimestamp`, `prevRandao` and `index`, all
+ * of them `bigint`s but for the two addresses).
+ *
+ * Taken from the `EvmAdvance` encoding in `@cartesi/codec` rather than from
+ * `@cartesi/rollup`'s `AdvanceRequest`: both describe the same input, but the
+ * codec is pure and isomorphic, and these types are part of the state machine
+ * the browser also runs. `rollup.ts` checks the two still agree.
+ */
+export type RequestMetadata = Omit<Input, "payload">;
 
 /**
  * Base payload contains metadata of a Cartesi rollups request
