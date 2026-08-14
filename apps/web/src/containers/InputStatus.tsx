@@ -1,4 +1,4 @@
-import { useInput } from "@cartesi/wagmi";
+import { useInput } from "@cartesi/react";
 import { Collapse } from "@mantine/core";
 import type { FC } from "react";
 import type { Address } from "viem";

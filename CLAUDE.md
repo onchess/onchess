@@ -42,7 +42,7 @@ All from repo root unless noted. Package manager is **bun** (v1.3); Node >= 20. 
 ```bash
 bun install         # install workspace deps -> bun.lock
 bun run build       # turbo build (all workspaces; core builds first via ^build)
-bun run dev         # turbo dev (web on next dev; core in tsup --watch)
+bun run dev         # turbo dev (web on next dev; core in tsdown --watch)
 bun run lint        # turbo lint -> biome check in each workspace
 bun run test        # turbo test (depends on build); core uses vitest
 ```
@@ -50,7 +50,7 @@ bun run test        # turbo test (depends on build); core uses vitest
 Scoped / single-target (bun's `--filter`, or call `turbo` directly):
 
 ```bash
-bun run --filter '@onchess/core' build   # tsup -> dist (cjs + esm + d.ts)
+bun run --filter '@onchess/core' build   # tsdown -> dist (cjs + esm + d.ts)
 bun run --filter '@onchess/web' dev      # Next dev server
 bun run --filter '@onchess/web' storybook  # Storybook on :6006
 bun run --filter '@onchess/web' codegen  # wagmi generate -> src/hooks/contracts.tsx
@@ -80,6 +80,6 @@ The `Dockerfile` (bun + turbo) `turbo prune`s the workspace, installs with `bun 
 
 - **Biome** is the linter and formatter (`biome.json`), not ESLint/Prettier-for-code. **4-space indentation, double quotes.** Run `bun run lint` (= `biome check`). Imports are organized on save (`.vscode/settings.json` + Biome assist). Markdown still uses `.prettierrc.json` / markdownlint.
 - The web app reads all config from `NEXT_PUBLIC_*` env vars (see `apps/web/.env`). Key ones: `NEXT_PUBLIC_CHAIN_ID` (selects chain in `providers/wallet.tsx`), `NEXT_PUBLIC_JAW_API_KEY` (JAW wallet API key from [dashboard.jaw.id](https://dashboard.jaw.id)), `NEXT_PUBLIC_CARTESI_RPC_URL`, `NEXT_PUBLIC_RPC_URL`, `NEXT_PUBLIC_PAYMASTER_URL`.
-- Frontend stack: Next.js App Router (`src/app/`), Mantine UI, **wagmi v3 + viem**, Redux Toolkit (shared with core), Storybook for component development. The wallet is **[JAW](https://jaw.id) (`@jaw.id/wagmi`)** — passkey-based ERC-4337 smart accounts, gas sponsored by a paymaster. It's the sole wallet connector, wired in `providers/wallet/config.ts` via `jaw()`; `providers/wallet/useWalletConnect.ts` exposes the unified connect/disconnect (JAW has no separate register/login). The Cartesi state layer is `@cartesi/wagmi` / `@cartesi/client` (their wagmi-v3 `2.0.0-alpha.*` line; `@cartesi/client` is the former `@cartesi/viem`, and `@cartesi/wagmi` still resolves that older name transitively until it is replaced by `@cartesi/react`).
+- Frontend stack: Next.js App Router (`src/app/`), Mantine UI, **wagmi v3 + viem**, Redux Toolkit (shared with core), Storybook for component development. The wallet is **[JAW](https://jaw.id) (`@jaw.id/wagmi`)** — passkey-based ERC-4337 smart accounts, gas sponsored by a paymaster. It's the sole wallet connector, wired in `providers/wallet/config.ts` via `jaw()`; `providers/wallet/useWalletConnect.ts` exposes the unified connect/disconnect (JAW has no separate register/login). The Cartesi state layer is `@cartesi/react` / `@cartesi/client` (their wagmi-v3 `2.0.0-alpha.*` line, formerly published as `@cartesi/wagmi` / `@cartesi/viem`). `@cartesi/react` also re-exports the contract ABIs and addresses that `@cartesi/client/abi` carries, so either import path works for those.
 - **No dependency `overrides`.** Note `bun install` warns about a peer mismatch: `@jaw.id/wagmi` caps `@tanstack/react-query` at `<5.100.10`, but the declared `^5.89.0` range resolves to a newer 5.101.x. The build is green regardless; if the JAW wallet hooks misbehave at runtime, pin `@tanstack/react-query` to `5.100.9` via a root `override`.
 - **`viem` is pinned exactly (`2.53.1`, no caret) in every workspace.** `@deroll/wallet` asks for `viem ^2.55.13`, so with a range bun is free to hoist 2.55.x to the root and push the JAW packages onto a nested copy — two `viem` instances, which breaks the frontend type check with `Type 'CreateConnectorFn<...>' is not assignable to type 'CreateConnectorFn'`. The pin keeps one root `viem` shared by wagmi and JAW, and confines the duplicate to `@deroll/wallet` (which only uses it to ABI-encode an ERC-20 transfer). Bump the pin only together with the JAW packages.

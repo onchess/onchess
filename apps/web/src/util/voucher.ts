@@ -1,5 +1,5 @@
 import type { Output } from "@cartesi/client";
-import type { iApplicationAbi } from "@cartesi/wagmi";
+import type { iApplicationAbi } from "@cartesi/react";
 import type {
     AbiParametersToPrimitiveTypes,
     ExtractAbiFunction,

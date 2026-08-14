@@ -2,7 +2,7 @@ import type { Output } from "@cartesi/client";
 import {
     erc20PortalAddress,
     useWriteErc20PortalDepositErc20Tokens,
-} from "@cartesi/wagmi";
+} from "@cartesi/react";
 import { ABI } from "@onchess/core";
 import {
     type Address,

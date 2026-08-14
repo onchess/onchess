@@ -14,7 +14,7 @@
     },
     "dependencies": {
         "@cartesi/client": "2.0.0-alpha.34",
-        "@cartesi/wagmi": "2.0.0-alpha.35",
+        "@cartesi/react": "2.0.0-alpha.38",
         "@jaw.id/core": "^1.0.3",
         "@jaw.id/wagmi": "^1.0.3",
         "@mantine/core": "^9.4.0",

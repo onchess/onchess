@@ -1,5 +1,5 @@
 import type { Output } from "@cartesi/client";
-import { useOutputs } from "@cartesi/wagmi";
+import { useOutputs } from "@cartesi/react";
 import { useEffect, useState } from "react";
 import { useApplicationAddress } from "./config";
 
